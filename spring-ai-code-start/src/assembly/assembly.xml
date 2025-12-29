@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.1.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.1.0 http://maven.apache.org/xsd/assembly-2.1.0.xsd">
+    
+    <id>tar.gz</id>
+    <formats>
+        <format>tar.gz</format>
+    </formats>
+    
+    <includeBaseDirectory>false</includeBaseDirectory>
+    
+    <fileSets>
+        <!-- bin目录：可执行文件 -->
+        <fileSet>
+            <directory>src/main/scripts</directory>
+            <includes>
+                <include>start.sh</include>
+                <include>stop.sh</include>
+            </includes>
+            <outputDirectory>bin</outputDirectory>
+            <fileMode>0755</fileMode>
+        </fileSet>
+        
+        <!-- conf目录：配置文件 -->
+        <fileSet>
+            <directory>src/main/resources</directory>
+            <includes>
+                <include>application*.yml</include>
+                <include>application*.properties</include>
+                <include>log4j2.xml</include>
+                <include>ailpha/**</include>
+            </includes>
+            <outputDirectory>conf</outputDirectory>
+        </fileSet>
+        
+        <!-- dbapp目录：主应用jar -->
+        <fileSet>
+            <directory>target</directory>
+            <includes>
+                <include>spring-ai-code-start-*.jar</include>
+            </includes>
+            <outputDirectory>dbapp</outputDirectory>
+        </fileSet>
+        
+        <!-- web目录：静态资源 -->
+        <fileSet>
+            <directory>src/main/resources</directory>
+            <includes>
+                <include>static/**</include>
+            </includes>
+            <outputDirectory>web</outputDirectory>
+        </fileSet>
+        
+        <!-- logs目录：日志目录（空） -->
+        <fileSet>
+            <directory>src/main/resources</directory>
+            <includes>
+                <include>logs/.gitkeep</include>
+            </includes>
+            <outputDirectory>logs</outputDirectory>
+        </fileSet>
+        
+        <!-- system目录：系统文件目录（空） -->
+        <fileSet>
+            <directory>src/main/resources</directory>
+            <includes>
+                <include>system/.gitkeep</include>
+            </includes>
+            <outputDirectory>system</outputDirectory>
+        </fileSet>
+        
+        <!-- 包含Docker相关文件 -->
+        <fileSet>
+            <directory>../docker</directory>
+            <includes>
+                <include>Dockerfile</include>
+                <include>docker-compose.yml</include>
+                <include>midware.env</include>
+                <include>env.example</include>
+                <include>.dockerignore</include>
+                <include>README.md</include>
+            </includes>
+            <outputDirectory>docker</outputDirectory>
+            <fileMode>0644</fileMode>
+        </fileSet>
+        
+        <!-- 包含Docker可执行脚本到bin目录 -->
+        <fileSet>
+            <directory>../docker</directory>
+            <includes>
+                <include>docker-entrypoint.sh</include>
+            </includes>
+            <outputDirectory>bin</outputDirectory>
+            <fileMode>0755</fileMode>
+        </fileSet>
+        
+        <!-- 包含Docker环境配置文件到conf目录 -->
+        <fileSet>
+            <directory>../docker</directory>
+            <includes>
+                <include>midware.env</include>
+                <include>env.example</include>
+            </includes>
+            <outputDirectory>conf</outputDirectory>
+            <fileMode>0644</fileMode>
+        </fileSet>
+    </fileSets>
+    
+    <!-- 包含依赖jar文件（如果需要） -->
+    <dependencySets>
+        <dependencySet>
+            <outputDirectory>lib</outputDirectory>
+            <useProjectArtifact>false</useProjectArtifact>
+            <scope>runtime</scope>
+            <excludes>
+                <exclude>org.springframework.boot:spring-boot-starter-*</exclude>
+            </excludes>
+        </dependencySet>
+    </dependencySets>
+    
+</assembly>

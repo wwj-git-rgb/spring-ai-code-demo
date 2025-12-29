@@ -1,0 +1,34 @@
+# Spring AI Code 变更记录
+
+## 版本 1.0.0 (2025-01-27)
+
+### 目录结构优化
+- 重构目录结构，按照ailpha项目标准组织文件
+- 调整目录命名：config -> conf, scripts -> bin, resources -> web
+- 新增标准目录：dbapp, logs, system
+- 优化文件分类和权限设置
+
+### Docker打包优化
+- 在assembly.xml中添加Docker文件集配置
+- 包含所有Docker相关文件：Dockerfile, docker-compose.yml等
+- 设置正确的文件权限：可执行文件755，配置文件644
+- 确保Docker部署所需的文件都被包含在tar.gz包中
+
+### Jenkins构建修复
+- 修复Maven Reactor构建顺序问题
+- 注释掉根POM中的spring-boot-maven-plugin配置
+- 调整模块构建顺序，确保依赖关系正确
+- 优化构建脚本，添加模块依赖检查
+
+### 技术栈
+- Spring Boot 3.5.5
+- Spring AI 1.1.0-SNAPSHOT
+- JDK 17
+- Maven 3.9+
+
+### 主要功能
+- MCP协议服务器实现
+- OAuth2认证集成
+- AiLPHA安全平台集成
+- Docker容器化支持
+- 多模块Maven项目结构

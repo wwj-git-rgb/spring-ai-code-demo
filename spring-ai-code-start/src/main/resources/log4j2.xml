@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration status="INFO" monitorInterval="60">
+    <Properties>
+        <Property name="log.path">logs</Property>
+        <Property name="log.pattern">%d{yyyy-MM-dd HH:mm:ss.SSS} %highlight{%-5level} %T --- [%t] %highlight{%c{1.}} : %msg%n</Property>
+        <Property name="log.pattern.json">{"timestamp":"%d{yyyy-MM-dd HH:mm:ss.SSS}","level":"%level","thread":"%T","logger":"%c{1.}","message":%msg%n</Property>
+    </Properties>
+    
+    <Appenders>
+        <!-- 控制台输出 - 美化格式 -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${log.pattern}"/>
+        </Console>
+        
+        <!-- 主日志文件 - 结构化格式 -->
+        <RollingFile name="RollingFile" fileName="${log.path}/main.log" filePattern="${log.path}/main-%d{yyyy-MM-dd HH-mm}-%i.log">
+            <ThresholdFilter level="INFO" onMatch="ACCEPT" onMismatch="DENY"/>
+            <PatternLayout pattern="${log.pattern}"/>
+            <SizeBasedTriggeringPolicy size="64MB"/>
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+        
+        <!-- 错误日志文件 -->
+        <RollingFile name="errorLog" fileName="${log.path}/error.log" filePattern="${log.path}/error-%d{yyyy-MM-dd HH-mm}-%i.log">
+            <ThresholdFilter level="ERROR" onMatch="ACCEPT" onMismatch="DENY"/>
+            <PatternLayout pattern="${log.pattern}"/>
+            <SizeBasedTriggeringPolicy size="64MB"/>
+            <DefaultRolloverStrategy max="20"/>
+        </RollingFile>
+        
+        <!-- JSON格式日志文件 - 用于结构化分析 -->
+        <RollingFile name="JsonLog" fileName="${log.path}/json.log" filePattern="${log.path}/json-%d{yyyy-MM-dd HH-mm}-%i.log">
+            <ThresholdFilter level="INFO" onMatch="ACCEPT" onMismatch="DENY"/>
+            <PatternLayout pattern="${log.pattern.json}"/>
+            <SizeBasedTriggeringPolicy size="64MB"/>
+            <DefaultRolloverStrategy max="10"/>
+        </RollingFile>
+    </Appenders>
+    
+    <Loggers>
+        <!-- 根日志器 -->
+        <Root level="info">
+            <appender-ref ref="Console"/>
+            <appender-ref ref="RollingFile"/>
+            <appender-ref ref="errorLog"/>
+            <appender-ref ref="JsonLog"/>
+        </Root>
+        
+        <!-- MCP相关日志 -->
+        <logger name="com.wwj.code.mcp" level="INFO"/>
+        
+        <!-- 业务操作日志 -->
+        <logger name="com.wwj.code.common.aspect.LoggingAspect" level="INFO"/>
+        
+        <!-- API Key相关日志 -->
+        <logger name="com.wwj.code.common.interceptor.ApiKeyRequestInterceptor" level="INFO"/>
+        
+        <!-- 性能监控日志 -->
+        <logger name="com.wwj.code.common.aspect.PerformanceAspect" level="INFO"/>
+        
+        <!-- 异常处理日志 -->
+        <logger name="com.wwj.code.common.aspect.ExceptionHandlingAspect" level="INFO"/>
+        
+        <!-- 调试日志 - 降低级别减少噪声 -->
+        <logger name="com.wwj.code.common.context.ApiKeyContext" level="DEBUG"/>
+        <logger name="com.wwj.code.ailpha.config.AiLPHAApiConfig" level="DEBUG"/>
+    </Loggers>
+</configuration>

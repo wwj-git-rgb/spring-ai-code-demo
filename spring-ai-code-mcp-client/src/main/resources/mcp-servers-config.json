@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "wwj-mcp": {
+      "name": "wwj-mcp",
+      "type": "sse",
+      "description": "wwj MCP服务器",
+      "isActive": true,
+      "baseUrl": "http://localhost:8081/open/api/mcp/sse",
+      "headers": {
+        "apiKey": "a76946023893b9ee989b3889d791b2b3",
+        "baseUrl": "https://10.50.2.172"
+      }
+    },
+    "brave-search": {
+          "command": "npx",
+          "args": [
+            "-y",
+            "@modelcontextprotocol/server-brave-search"
+          ],
+          "env": {
+         }
+     }
+  }
+}

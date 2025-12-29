@@ -1,0 +1,67 @@
+server:
+  port: 8081
+  tomcat:
+    connection-timeout: 600s
+    keep-alive-timeout: 600s
+    max-keep-alive-requests: 200
+
+# Spring应用配置
+spring:
+  profiles:
+    include: ailpha
+  application:
+    name: mcp-code-server
+  # 添加缓存配置
+  cache:
+    type: simple
+  
+  # Spring AI MCP服务器配置
+  ai:
+    mcp:
+      server:
+        name: mcp-code-server
+        version: 1.0.0
+        enabled: true
+        # 传输类型配置 - 启用WebMVC传输模式
+        stdio: false  # 禁用STDIO以启用Web传输
+        # 端点配置
+        sseEndpoint: "/open/api/mcp/sse"
+        sseMessageEndpoint: "/open/api/mcp/message"
+        # 基础URL配置（用于Web传输模式）
+        baseUrl: ""
+        # 服务器类型配置
+        type: SYNC  # 同步服务器类型
+        # 请求超时配置
+        requestTimeout: 30s
+        # 能力配置
+        capabilities:
+          tool: true      # 启用工具能力
+          resource: true  # 启用资源能力
+          prompt: true    # 启用提示能力
+          completion: true # 启用补全能力
+          experimental: true # 启用实验性功能支持
+        # 变更通知配置
+        toolChangeNotification: true
+        resourceChangeNotification: true
+        promptChangeNotification: true
+
+# Spring Boot Actuator配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+    info:
+      enabled: true
+  info:
+    env:
+      enabled: true
+    java:
+      enabled: true
+    build:
+      enabled: true

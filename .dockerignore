@@ -1,0 +1,16 @@
+# Spring AI Code Docker 构建忽略文件（根目录）
+# 目标：在“宿主机先 mvn package，再 docker build”场景下，尽量减少构建上下文体积
+
+# 默认忽略全部（包含点文件/目录）
+*
+.*
+
+# 允许 Docker 构建所需文件
+!docker/
+!docker/Dockerfile
+!docker/docker-entrypoint.sh
+
+# 允许运行产物 jar（由宿主机构建产出）
+!spring-ai-code-start/
+!spring-ai-code-start/target/
+!spring-ai-code-start/target/spring-ai-code-start-*.jar

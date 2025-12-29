@@ -1,0 +1,5 @@
+---
+description: *.md
+alwaysApply: false
+---
+将md文件放到md文件下的目录

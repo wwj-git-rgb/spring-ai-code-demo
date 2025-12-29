@@ -1,0 +1,26 @@
+server:
+  port: 8090
+
+# Spring应用配置
+spring:
+  application:
+    name: mcp-code-client-test
+
+
+  # Spring AI配置
+  ai:
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:your-anthropic-api-key}
+    
+    # MCP客户端配置
+    mcp:
+      client:
+        sse:
+          servers-configuration: classpath:/mcp-servers-config.json
+
+# 日志配置
+logging:
+  level:
+    com.wwj.code.mcp: DEBUG
+    org.springframework.ai: INFO
+    io.modelcontextprotocol: DEBUG

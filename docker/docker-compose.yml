@@ -1,0 +1,63 @@
+version: "3.8"
+
+services:
+  spring-ai-code-server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ailpha-registry:5000/spring-ai-code:V1.2.1
+    container_name: 1-spring-ai-code-server-1
+
+    # 端口映射（宿主机28081端口 → 容器8081端口）
+    # 作用：让外部可以通过宿主机28081端口访问容器内8081端口的服务
+    # 注意：host网络模式下此配置会被忽略
+    ports:
+      - "28081:8081"
+
+    # 日志配置（优化后）
+    logging:
+      driver: fluentd
+      options:
+        fluentd-address: "unix:///opt/ailpha-install/fluentd/socket_in/socket.sock"
+        fluentd-async-connect: 'true'
+        mode: non-blocking
+        max-buffer-size: 4m
+        tag: "spring-ai-code"
+
+
+    # 卷挂载（优化后）
+    volumes:
+      # 配置文件挂载（简化路径）
+      - /data/share_data/spring-ai-code/config:/usr/hdp/20231103/springai/config
+      - /data/share_data/spring-ai-code/license:/usr/hdp/20231103/springai/license
+      - /data/share_data/spring-ai-code/system:/usr/hdp/20231103/springai/system
+
+      # 日志文件挂载（简化路径）
+      - /data/1-spring-ai-code-server-1/logs:/usr/hdp/20231103/springai/logs
+
+      # 系统文件挂载（优化后）
+      - /etc/localtime:/etc/localtime:ro
+      - /opt/ailpha-install/cluster_init/resolv.conf:/etc/resolv.conf
+      - /etc/machine-id:/etc/machine-id
+      - /var/lib/dbus/machine-id:/var/lib/dbus/machine-id
+
+      # 机器信息挂载（优化后）
+      - /var/lib/d_machines:/var/lib/d_machines
+
+    # 健康检查（优化后）
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+      interval: 30s          # 减少检查间隔，更快发现问题
+      timeout: 10s           # 减少超时时间，提高响应速度
+      retries: 3             # 减少重试次数，避免长时间等待
+      start_period: 60s      # 减少启动等待时间，加快启动验证
+
+    
+    # DNS配置（优化DNS解析）
+    dns:
+      - 114.114.114.114      # 国内DNS
+      - 8.8.8.8             # Google DNS
+      - 223.5.5.5           # 阿里DNS
+      - 1.1.1.1             # Cloudflare DNS
+
+

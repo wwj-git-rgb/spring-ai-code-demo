@@ -1,0 +1,15 @@
+# AiLPHA大数据智能安全平台配置
+ailpha:
+  api:
+    # API基础URL
+    base-url: ${AILPHA_API_URL:}
+    # API密钥（支持环境变量AILPHA_API_KEY，默认使用测试密钥）
+    # 生产环境请通过环境变量设置：export AILPHA_API_KEY=your-real-api-key
+    api-key: ${AILPHA_API_KEY:}
+    # 请求超时时间（毫秒）
+    timeout: 30000
+    # 重试次数
+    retry-count: 3
+    # 端点配置
+    endpoints:
+
